@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: #0D1117;
+    color: #E6EDF3;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer components {
+  /* ── Gradient text: amber → violet ── */
+  .gradient-text {
+    background: linear-gradient(90deg, #F5A623, #7C3AED);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Section label above heading ── */
+  .section-label {
+    font-family: 'Space Mono', 'Courier New', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #22D3EE;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  /* ── Section heading ── */
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #E6EDF3;
+    line-height: 1.1;
+  }
+
+  /* ── Gradient divider line: amber → violet ── */
+  .divider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, #F5A623, #7C3AED, transparent);
+    margin: 1rem 0 2.5rem;
+    border: none;
+  }
+
+  /* ── Surface card ── */
+  .card {
+    background-color: #161B22;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .card:hover {
+    border-color: #22D3EE;
+    transform: scale(1.02);
+  }
+
+  /* ── Primary pill button: solid amber→violet gradient ── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.75rem;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #F5A623, #7C3AED);
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+
+  /* ── Secondary pill button: outline with accent border ── */
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.75rem;
+    border-radius: 9999px;
+    border: 1px solid #22D3EE;
+    color: #22D3EE;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { background: rgba(34, 211, 238, 0.1); transform: translateY(-2px); }
+
+  /* ── Grid background for hero ── */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(245, 166, 35, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* ── Timeline vertical line ── */
+  .timeline-line {
+    position: absolute;
+    left: 1.25rem;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, #F5A623 0%, #7C3AED 60%, transparent 100%);
+  }
+
+  /* ── Timeline dot ── */
+  .timeline-dot {
+    position: absolute;
+    left: 0.875rem;
+    top: 1.5rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #F5A623, #7C3AED);
+    outline: 3px solid #0D1117;
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0D1117; }
+::-webkit-scrollbar-thumb { background: #7C3AED; border-radius: 3px; }
